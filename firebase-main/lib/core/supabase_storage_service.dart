@@ -4,18 +4,12 @@ import 'package:uuid/uuid.dart';
 
 import 'supabase_config.dart';
 
-/// Servicio para subir imágenes a Supabase Storage compatible con Web y Móvil.
 class SupabaseStorageService {
   SupabaseStorageService._();
 
   static final _storage = Supabase.instance.client.storage;
   static const _uuid = Uuid();
 
-  /// Sube los bytes de una imagen al bucket configurado en [SupabaseConfig].
-  ///
-  /// Retorna la URL pública de la imagen si la subida fue exitosa.
-  /// Si el upload falla, lanza un [StorageException] automáticamente.
-  static Future<String> uploadImage({
     required Uint8List bytes,
     required String fileName,
     String? mimeType,
